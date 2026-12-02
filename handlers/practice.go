@@ -280,17 +280,22 @@ func (s *practiceService) fetchProgressLog(ctx context.Context, database *sql.DB
 	rows, err := database.QueryContext(ctx, `
 		SELECT r.domain,
 		       CASE
-		         WHEN COUNT(*) FILTER (WHERE s.verdict='mastered') > 0
-		           AND COUNT(*) FILTER (WHERE s.verdict='missed') = 0
+		         WHEN (SELECT COUNT(*) FROM practice_submissions s
+		                 WHERE s.round_id = r.id AND s.phase = 'teach_back'
+		                   AND s.verdict = 'mastered') > 0
+		           AND (SELECT COUNT(*) FROM practice_submissions s
+		                 WHERE s.round_id = r.id AND s.phase = 'teach_back'
+		                   AND s.verdict = 'missed') = 0
 		         THEN 'mastered'
-		         WHEN COUNT(*) FILTER (WHERE s.verdict='missed') > 0
+		         WHEN (SELECT COUNT(*) FROM practice_submissions s
+		                 WHERE s.round_id = r.id AND s.phase = 'teach_back'
+		                   AND s.verdict = 'missed') > 0
 		         THEN 'missed'
 		         ELSE 'needs_review'
 		       END
 		FROM practice_rounds r
-		LEFT JOIN practice_submissions s ON s.round_id = r.id AND s.phase='teach_back'
 		WHERE r.group_id=$1 AND r.phase='completed'
-		GROUP BY r.domain
+		GROUP BY r.id, r.domain
 		ORDER BY r.id`,
 		groupID,
 	)
