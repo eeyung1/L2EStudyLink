@@ -106,6 +106,7 @@ func newRouter(database *sql.DB) *gin.Engine {
     router.GET("/buddies", middleware.PageAuthRequired, handlers.BuddyPage)
     router.GET("/masterclasses", middleware.PageAuthRequired, handlers.MasterclassPage)
     router.GET("/masterclass", middleware.PageAuthRequired, handlers.MasterclassPage)
+    router.GET("/practice", middleware.PageAuthRequired, handlers.PracticePage)
     router.GET("/projects", func(c *gin.Context) {
         c.HTML(200, "projects.html", nil)
     })
@@ -113,7 +114,7 @@ func newRouter(database *sql.DB) *gin.Engine {
     router.GET("/page/:name", func(c *gin.Context) {
         name := c.Param("name")
         switch name {
-        case "login", "signup", "forgot-password", "reset-password", "landing", "dashboard", "skills", "availability", "search-page", "my-bookings", "admin", "timetable", "reflections", "portfolio", "planner", "focus", "buddy", "masterclass", "projects", "learn", "article":
+        case "login", "signup", "forgot-password", "reset-password", "landing", "dashboard", "skills", "availability", "search-page", "my-bookings", "admin", "timetable", "reflections", "portfolio", "planner", "focus", "buddy", "masterclass", "projects", "learn", "article", "practice":
             c.HTML(200, name+".html", nil)
         default:
             c.Status(404)
@@ -152,6 +153,7 @@ func newRouter(database *sql.DB) *gin.Engine {
         {
             handlers.RegisterFocusRoutes(protected)
             handlers.RegisterNotificationRoutes(protected)
+            handlers.RegisterPracticeRoutes(protected)
             protected.GET("/masterclasses", handlers.ListMasterclasses)
             protected.POST("/masterclasses", handlers.CreateMasterclass)
             protected.POST("/masterclasses/:id/rsvp", handlers.ReserveMasterclass)
