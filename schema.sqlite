@@ -290,6 +290,61 @@ WHEN NEW.completed=1 AND COALESCE(OLD.completed,0)<>1 BEGIN
         AND COALESCE(u.is_suspended,0)=0;
 END;
 
+-- AI Group Practice Room (SQLite parity). Group hosts up to 5 members;
+-- rounds progress answering → teach_back → completed. A member gets
+-- exactly one submission per (round_id, user_id, phase).
+CREATE TABLE IF NOT EXISTS practice_groups (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    host_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title VARCHAR(100) NOT NULL CHECK (length(title) BETWEEN 3 AND 100),
+    invite_code VARCHAR(8) NOT NULL UNIQUE,
+    min_members INT NOT NULL DEFAULT 2 CHECK (min_members BETWEEN 2 AND 5),
+    max_members INT NOT NULL DEFAULT 5 CHECK (max_members BETWEEN 2 AND 5),
+    domain_mode VARCHAR(20) NOT NULL DEFAULT 'cycle' CHECK (domain_mode IN ('cycle', 'random')),
+    answer_seconds INT NOT NULL DEFAULT 120 CHECK (answer_seconds BETWEEN 60 AND 300),
+    teachback_seconds INT NOT NULL DEFAULT 90 CHECK (teachback_seconds BETWEEN 60 AND 300),
+    current_domain VARCHAR(30),
+    status VARCHAR(20) NOT NULL DEFAULT 'idle' CHECK (status IN ('idle', 'active', 'completed')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (min_members <= max_members)
+);
+CREATE INDEX IF NOT EXISTS idx_practice_groups_host ON practice_groups(host_id, status);
+CREATE INDEX IF NOT EXISTS idx_practice_groups_code ON practice_groups(invite_code);
+
+CREATE TABLE IF NOT EXISTS practice_group_members (
+    group_id INT NOT NULL REFERENCES practice_groups(id) ON DELETE CASCADE,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    role VARCHAR(10) NOT NULL DEFAULT 'member' CHECK (role IN ('host', 'member')),
+    joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (group_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_practice_members_user ON practice_group_members(user_id, group_id);
+
+CREATE TABLE IF NOT EXISTS practice_rounds (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    group_id INT NOT NULL REFERENCES practice_groups(id) ON DELETE CASCADE,
+    domain VARCHAR(30) NOT NULL,
+    question TEXT NOT NULL,
+    phase VARCHAR(16) NOT NULL DEFAULT 'answering' CHECK (phase IN ('answering', 'teach_back', 'completed')),
+    started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    deadline_at TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_practice_rounds_group ON practice_rounds(group_id, id);
+
+CREATE TABLE IF NOT EXISTS practice_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    round_id INT NOT NULL REFERENCES practice_rounds(id) ON DELETE CASCADE,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    phase VARCHAR(16) NOT NULL CHECK (phase IN ('initial', 'teach_back')),
+    response_text TEXT NOT NULL,
+    verdict VARCHAR(16),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (round_id, user_id, phase)
+);
+CREATE INDEX IF NOT EXISTS idx_practice_submissions_round ON practice_submissions(round_id, phase);
+
 -- Multi-seat masterclasses. Reservations are retained when cancelled.
 CREATE TABLE IF NOT EXISTS masterclasses (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -27,6 +27,9 @@ var loginSchema string
 //go:embed learning_schema.sql
 var learningSchema string
 
+//go:embed practice_schema.sql
+var practiceSchema string
+
 func InitDB() error {
 	// Get database URL from environment (Render sets this)
 	dbURL := os.Getenv("DATABASE_URL")
@@ -145,6 +148,9 @@ func InitDB() error {
 	}
 	if err = MigrateMasterclasses(ctx, DB); err != nil {
 		return fmt.Errorf("failed to create masterclasses: %w", err)
+	}
+	if err = MigratePracticeRooms(ctx, DB); err != nil {
+		return fmt.Errorf("failed to create practice rooms: %w", err)
 	}
 	if err = RepairAvailabilitySequence(ctx); err != nil {
 		return fmt.Errorf("failed to repair availability IDs: %w", err)
@@ -361,6 +367,24 @@ func MigrateMasterclasses(ctx context.Context, database *sql.DB) error {
 	}
 	defer tx.Rollback()
 	if _, err = tx.ExecContext(ctx, masterclassSchema); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+// MigratePracticeRooms atomically installs the repeatable AI Group Practice
+// Room schema (groups, members, rounds, submissions). This mirrors
+// MigrateMasterclasses: a single transaction that is idempotent on existing
+// databases and populates the same tables that schema.sql declares for
+// fresh databases. Keep this SQL in sync with the practice section of
+// schema.sql and with db/practice_schema.sql.
+func MigratePracticeRooms(ctx context.Context, database *sql.DB) error {
+	tx, err := database.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err = tx.ExecContext(ctx, practiceSchema); err != nil {
 		return err
 	}
 	return tx.Commit()
