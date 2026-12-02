@@ -117,7 +117,7 @@ test('practiceReadSSE parses multiple events in one buffer', () => {
   const buffer =
     'event: heartbeat\ndata: {}\n\n' +
     'event: submission_received\ndata: {"submissions":[]}\n\n' +
-    'event: phase_changed\ndata: {"current_round":{"phase":"teach_back"}}\n';
+    'event: phase_changed\ndata: {"current_round":{"phase":"teach_back"}}\n\n';
   const events = [];
   const remaining = practiceReadSSE(buffer, (event, data) => {
     events.push({ event, data });
