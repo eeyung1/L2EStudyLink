@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172537">
+<title>AI Practice rooms · L2EStudyLink</title>
+<script>if((localStorage.getItem('darkMode')==='true'||(localStorage.getItem('darkMode')===null&&matchMedia('(prefers-color-scheme: dark)').matches)))document.documentElement.classList.add('dark');</script>
+<link rel="stylesheet" href="/static/css/dashboard.css"><link rel="stylesheet" href="/static/css/dark-mode.css"><link rel="stylesheet" href="/static/css/ui-polish.css">
+<script src="/static/js/session.js"></script><script src="/static/js/mobile-nav.js" defer></script><script src="/static/js/practice-room.js" defer></script>
+<link rel="stylesheet" href="/static/redesign/tokens.css">
+<link rel="stylesheet" href="/static/css/workspace.css"><link rel="stylesheet" href="/static/css/practice.css">
+<link rel="stylesheet" href="/static/css/experience.css"><script src="/static/js/experience.js" defer></script>
+<link rel="stylesheet" href="/static/css/learning-pages.css"><script src="/static/js/learning-pages.js" defer></script>
+</head>
+<body class="l2e-workspace">
+<div class="app-shell" id="practice-app">
+<header class="sidebar"><div class="sidebar-heading"><a class="sidebar-brand" href="/dashboard" aria-label="L2EStudyLink dashboard"><span class="experience-brand-mark" aria-hidden="true">L2E<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span><span>StudyLink</span></a><button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-navigation" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Menu</span></button></div>
+{{template "app-navigation" .}}
+<div class="sidebar-foot"><button class="logout-link" id="practice-logout">Log out</button><button class="icon-btn" id="practice-theme" aria-label="Toggle dark mode">◐</button></div></header>
+<main class="main-content l2e-ui"><div class="practice-page">
+<header class="workspace-header practice-page-header"><div><p class="workspace-eyebrow">LEARN TOGETHER · PRACTICE</p><h1 class="workspace-title">AI Practice rooms</h1><p class="focus-muted">Dedicated 2–5 person groups for AI Engineering Technical Assessment Prep. Blind thought paths, AI evaluation, and a 1-trial teach-back per round.</p></div></header>
+
+<p id="practice-status" class="practice-status" role="status" aria-live="polite">Loading…</p>
+
+<!-- ===== LOBBY ============================================================ -->
+<section id="practice-lobby" class="practice-lobby">
+  <div>
+    <section class="practice-panel">
+      <p class="practice-kicker">MY GROUPS</p>
+      <h2>Practice groups</h2>
+      <ul id="practice-groups" class="practice-group-list" aria-busy="true"></ul>
+      <button type="button" id="practice-refresh" class="practice-btn secondary" style="margin-top:0.75rem">Refresh</button>
+    </section>
+
+    <section class="practice-panel" style="margin-top:1rem">
+      <p class="practice-kicker">JOIN WITH INVITE CODE</p>
+      <h2>Join a group</h2>
+      <form id="practice-join-form" class="practice-join-form">
+        <input type="text" id="practice-join-code" maxlength="8" placeholder="ABC12345" autocomplete="off" aria-label="Invite code">
+        <button type="submit" id="practice-join-btn" class="practice-btn">Join</button>
+      </form>
+    </section>
+
+    <section class="practice-panel" style="margin-top:1rem">
+      <p class="practice-kicker">CREATE A GROUP</p>
+      <h2>Start a new group</h2>
+      <form id="practice-create-form" class="practice-create-form">
+        <label for="practice-create-title">Group title</label>
+        <input type="text" id="practice-create-title" maxlength="100" placeholder="Go interview prep" required autocomplete="off">
+        <label for="practice-domain-mode">Domain cycle</label>
+        <select id="practice-domain-mode">
+          <option value="cycle">Cycle through all 5 domains</option>
+          <option value="random">Random domain each round</option>
+        </select>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <div><label for="practice-answer-seconds">Answer (s)</label><input type="number" id="practice-answer-seconds" min="60" max="300" value="120"></div>
+          <div><label for="practice-teachback-seconds">Teach-back (s)</label><input type="number" id="practice-teachback-seconds" min="60" max="300" value="90"></div>
+        </div>
+        <button type="submit" id="practice-create-submit" class="practice-btn">Create group</button>
+      </form>
+    </section>
+  </div>
+
+  <div>
+    <section class="practice-panel" id="practice-group-detail" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem">
+        <h2 id="practice-session-title" tabindex="-1">Group</h2>
+        <span id="practice-group-id" class="practice-group-meta"></span>
+      </div>
+
+      <div id="practice-invite-section" style="margin-bottom:1rem">
+        <label for="practice-invite-code" style="font-size:0.85rem;font-weight:500">Invite code</label>
+        <div style="display:flex;gap:0.5rem;margin-top:0.25rem">
+          <input type="text" id="practice-invite-code" readonly style="flex:1;padding:0.4rem 0.6rem;border:1px solid var(--l2e-border,#d1d5db);border-radius:6px;font-size:0.9rem;letter-spacing:0.1em;text-transform:uppercase;background:var(--l2e-input-bg,#fff);color:var(--l2e-text,#111827)">
+          <button type="button" id="practice-copy-code" class="practice-btn secondary">Copy</button>
+        </div>
+        <p class="focus-muted" style="margin-top:0.25rem;font-size:0.78rem">Share this code with up to 4 more learners. You need at least 2 members to start.</p>
+      </div>
+
+      <section id="practice-members-section" style="margin-bottom:1rem">
+        <p class="practice-kicker">MEMBERS</p>
+        <div id="practice-members" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
+      </section>
+
+      <section id="practice-round-section" hidden style="margin-bottom:1rem">
+        <div class="practice-phase-header">
+          <span id="practice-phase-label" class="practice-phase-label" hidden></span>
+          <span id="practice-domain-badge" class="practice-domain-badge"></span>
+        </div>
+        <div class="practice-question-card">
+          <h3>Question</h3>
+          <p id="practice-question"></p>
+        </div>
+
+        <div id="practice-peer-chips" class="practice-peer-chips" style="margin-bottom:0.75rem" aria-label="Peer submission status"></div>
+
+        <!-- Timer -->
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem">
+          <span id="practice-timer" class="practice-timer" role="timer" aria-label="Time remaining">--:--</span>
+          <div class="practice-timer-progress"><div id="practice-timer-progress-bar" class="practice-timer-progress-bar" style="width:0%"></div></div>
+        </div>
+
+        <!-- Blind thought-path editor (answering phase only) -->
+        <div id="practice-thought-editor" class="practice-thought-editor" hidden>
+          <label for="practice-thought-input">Your thought path (blind — peers can't see it until the phase closes)</label>
+          <textarea id="practice-thought-input" rows="4" placeholder="Walk through your reasoning…"></textarea>
+          <button type="button" id="practice-submit-btn" class="practice-btn" style="margin-top:0.5rem">Submit thought path</button>
+        </div>
+
+        <!-- Revealed peer answers (teach_back / completed) -->
+        <div id="practice-peer-answers" class="practice-peer-answers" hidden></div>
+
+        <!-- AI evaluation card (teach_back / completed) -->
+        <div id="practice-eval-card" class="practice-eval-card" hidden></div>
+
+        <!-- 1-trial teach-back composer (teach_back phase only) -->
+        <div id="practice-teachback" class="practice-teachback" hidden>
+          <p id="practice-teachback-lock-notice" class="lock-notice">You get exactly one trial.</p>
+          <label for="practice-teachback-input">Your teach-back (1 trial — you cannot resubmit)</label>
+          <textarea id="practice-teachback-input" rows="4" placeholder="Explain your reasoning, correct the misconception, or justify the trade-off…"></textarea>
+          <button type="button" id="practice-teachback-submit" class="practice-btn" style="margin-top:0.5rem">Submit teach-back</button>
+        </div>
+
+        <!-- Host actions -->
+        <div class="practice-session-actions" id="practice-host-actions">
+          <button type="button" id="practice-start-btn" class="practice-btn secondary" hidden>Start session</button>
+          <button type="button" id="practice-advance-btn" class="practice-btn secondary" hidden>Advance phase</button>
+          <button type="button" id="practice-complete-btn" class="practice-btn secondary" hidden>End session</button>
+          <button type="button" id="practice-leave-btn" class="practice-btn secondary">Leave group</button>
+        </div>
+
+        <p id="practice-connection" class="practice-connection" aria-live="polite">Connecting…</p>
+      </section>
+
+      <!-- Progress log -->
+      <section id="practice-progress-section" style="margin-bottom:1rem">
+        <div class="practice-progress-log">
+          <h3>Progress log</h3>
+          <ul id="practice-progress-list" class="practice-progress-list"></ul>
+        </div>
+      </section>
+    </section>
+  </div>
+</section>
+
+<!-- ===== ACTIVE SESSION (replaces lobby when a group is open) ============= -->
+<!-- The group detail panel above is shown inside the lobby grid.
+     When a session is active the right column becomes the full session view. -->
+
+</div></main></div>
+</body>
+</html>

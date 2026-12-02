@@ -108,6 +108,11 @@
     },
     {
       "method": "GET",
+      "path": "/practice",
+      "scope": "router"
+    },
+    {
+      "method": "GET",
       "path": "/projects",
       "scope": "router"
     },
@@ -524,6 +529,56 @@
       "path": "/notifications/:id/read"
     },
     {
+      "source": "handlers/practice.go",
+      "method": "GET",
+      "path": "/groups/:id/stream"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "GET",
+      "path": "/groups"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "POST",
+      "path": "/groups"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "POST",
+      "path": "/groups/join"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "DELETE",
+      "path": "/groups/:id/membership"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "GET",
+      "path": "/groups/:id"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "POST",
+      "path": "/groups/:id/start"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "POST",
+      "path": "/groups/:id/advance"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "POST",
+      "path": "/groups/:id/complete"
+    },
+    {
+      "source": "handlers/practice.go",
+      "method": "POST",
+      "path": "/groups/:id/rounds/:roundId/submit"
+    },
+    {
       "source": "handlers/voice.go",
       "method": "POST",
       "path": "/api/v1/voice/upload"
@@ -558,6 +613,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -607,6 +663,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -667,6 +724,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -717,6 +775,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -768,6 +827,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -832,6 +892,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1013,6 +1074,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1063,6 +1125,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1117,6 +1180,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1178,6 +1242,49 @@
       "controls": 7,
       "inline_styles": 0
     },
+    "templates/practice.html": {
+      "links": [
+        "/dashboard",
+        "/dashboard",
+        "/timetable",
+        "/reflections",
+        "/planner",
+        "/focus",
+        "/search-page",
+        "/my-bookings",
+        "/buddies",
+        "/projects",
+        "/masterclass",
+        "/practice",
+        "/learn",
+        "/skills",
+        "/portfolio",
+        "/availability",
+        "/admin",
+        "/dashboard"
+      ],
+      "styles": [
+        "/static/css/dashboard.css",
+        "/static/css/dark-mode.css",
+        "/static/css/ui-polish.css",
+        "/static/redesign/tokens.css",
+        "/static/css/workspace.css",
+        "/static/css/practice.css",
+        "/static/css/experience.css",
+        "/static/css/learning-pages.css"
+      ],
+      "scripts": [
+        "/static/js/session.js",
+        "/static/js/mobile-nav.js",
+        "/static/js/practice-room.js",
+        "/static/js/experience.js",
+        "/static/js/learning-pages.js"
+      ],
+      "forms": 2,
+      "dialogs": [],
+      "controls": 32,
+      "inline_styles": 0
+    },
     "templates/projects.html": {
       "links": [
         "/dashboard",
@@ -1191,6 +1298,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1239,6 +1347,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1317,6 +1426,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1399,6 +1509,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
@@ -1450,6 +1561,7 @@
         "/buddies",
         "/projects",
         "/masterclass",
+        "/practice",
         "/learn",
         "/skills",
         "/portfolio",
