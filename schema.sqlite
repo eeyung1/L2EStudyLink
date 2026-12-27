@@ -368,3 +368,74 @@ CREATE TABLE IF NOT EXISTS masterclass_attendees (
 CREATE INDEX IF NOT EXISTS idx_masterclasses_upcoming ON masterclasses(status,starts_at,id);
 CREATE INDEX IF NOT EXISTS idx_masterclasses_tutor ON masterclasses(tutor_id,id);
 CREATE INDEX IF NOT EXISTS idx_masterclass_attendees_user ON masterclass_attendees(user_id,masterclass_id);
+
+-- Store UTC instants with millisecond precision for lexical interval ordering.
+CREATE TABLE IF NOT EXISTS timetable_rules (
+    rule_id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    observed_from TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+        CHECK (strftime('%Y-%m-%dT%H:%M:%fZ',observed_from,'+0 days') IS observed_from),
+    origin TEXT NOT NULL CHECK (origin IN ('observed','created')),
+    UNIQUE (user_id, rule_id)
+);
+
+CREATE TABLE IF NOT EXISTS timetable_versions (
+    user_id INTEGER NOT NULL,
+    rule_id INTEGER NOT NULL,
+    original_date TEXT CHECK (date(original_date,'+0 days') IS original_date),
+    scheduled_date TEXT CHECK (date(scheduled_date,'+0 days') IS scheduled_date),
+    kind TEXT NOT NULL,
+    effective_from TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+        CHECK (strftime('%Y-%m-%dT%H:%M:%fZ',effective_from,'+0 days') IS effective_from),
+    day_of_week INTEGER CHECK (day_of_week BETWEEN 0 AND 6),
+    start_time TEXT NOT NULL CHECK (time(start_time) IS NOT NULL),
+    end_time TEXT NOT NULL CHECK (time(end_time) IS NOT NULL),
+    activity TEXT NOT NULL,
+    goal TEXT,
+    timezone TEXT NOT NULL DEFAULT 'Africa/Lagos' CHECK (timezone = 'Africa/Lagos'),
+    FOREIGN KEY (user_id, rule_id) REFERENCES timetable_rules(user_id, rule_id) ON DELETE CASCADE,
+    CHECK ((kind IN ('rule','deleted') AND original_date IS NULL AND scheduled_date IS NULL)
+        OR (kind IN ('changed','moved','cancelled') AND original_date IS NOT NULL AND scheduled_date IS NOT NULL)),
+    CHECK (kind <> 'changed' OR scheduled_date = original_date),
+    CHECK (kind <> 'moved' OR scheduled_date <> original_date)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_timetable_versions_start
+    ON timetable_versions(user_id, rule_id, ifnull(original_date,''), effective_from);
+
+CREATE VIEW IF NOT EXISTS timetable_version_intervals AS
+SELECT v.*, lead(effective_from) OVER (
+    PARTITION BY user_id, rule_id, original_date ORDER BY effective_from
+) AS effective_to
+FROM timetable_versions v;
+
+CREATE TRIGGER IF NOT EXISTS check_timetable_observation BEFORE INSERT ON timetable_versions
+WHEN NOT EXISTS (SELECT 1 FROM timetable_rules WHERE user_id=NEW.user_id AND rule_id=NEW.rule_id
+                 AND NEW.effective_from >= observed_from)
+BEGIN
+    SELECT RAISE(ABORT, 'Invalid timetable owner or observation boundary');
+END;
+CREATE TRIGGER IF NOT EXISTS check_timetable_observation_update BEFORE UPDATE ON timetable_versions
+WHEN NOT EXISTS (SELECT 1 FROM timetable_rules WHERE user_id=NEW.user_id AND rule_id=NEW.rule_id
+                 AND NEW.effective_from >= observed_from)
+BEGIN
+    SELECT RAISE(ABORT, 'Invalid timetable owner or observation boundary');
+END;
+
+CREATE TRIGGER IF NOT EXISTS snapshot_timetable_rule AFTER INSERT ON timetable_rules
+BEGIN
+    SELECT RAISE(ABORT, 'Missing owned timetable block')
+    WHERE NOT EXISTS (SELECT 1 FROM timetable WHERE id=NEW.rule_id AND user_id=NEW.user_id);
+    INSERT INTO timetable_versions (user_id, rule_id, kind, effective_from,
+                                    day_of_week, start_time, end_time, activity, goal)
+    SELECT user_id, id, 'rule', NEW.observed_from, day_of_week, start_time, end_time, activity, goal
+    FROM timetable WHERE id=NEW.rule_id AND user_id=NEW.user_id;
+END;
+CREATE TRIGGER IF NOT EXISTS capture_timetable_rule AFTER INSERT ON timetable
+BEGIN
+    INSERT INTO timetable_rules (rule_id, user_id, origin) VALUES (NEW.id, NEW.user_id, 'created');
+END;
+
+-- Earlier coverage is unknown, regardless of the live row's creation date.
+INSERT INTO timetable_rules (rule_id, user_id, origin)
+SELECT id, user_id, 'observed' FROM timetable t
+WHERE NOT EXISTS (SELECT 1 FROM timetable_rules r WHERE r.rule_id=t.id);

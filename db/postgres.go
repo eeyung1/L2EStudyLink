@@ -95,6 +95,13 @@ func InitDB() error {
 		return fmt.Errorf("failed to preserve reflection history: %w", err)
 	}
 
+	versionsCtx, versionsCancel := context.WithTimeout(context.Background(), 15*time.Second)
+	err = MigrateTimetableVersions(versionsCtx, DB)
+	versionsCancel()
+	if err != nil {
+		return fmt.Errorf("failed to initialize timetable history: %w", err)
+	}
+
 	// Existing production databases may predate this table. Ensure the
 	// recovery feature has its storage before the server accepts requests.
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
