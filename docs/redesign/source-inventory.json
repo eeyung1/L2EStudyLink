@@ -418,6 +418,11 @@
     },
     {
       "method": "GET",
+      "path": "/reflections/export",
+      "scope": "protected"
+    },
+    {
+      "method": "GET",
       "path": "/collaboration/preferences",
       "scope": "protected"
     },
@@ -1176,6 +1181,48 @@
         "portfolio-confirm"
       ],
       "controls": 7,
+      "inline_styles": 0
+    },
+    "templates/practice.html": {
+      "links": [
+        "/dashboard",
+        "/dashboard",
+        "/timetable",
+        "/reflections",
+        "/planner",
+        "/focus",
+        "/search-page",
+        "/my-bookings",
+        "/buddies",
+        "/projects",
+        "/masterclass",
+        "/learn",
+        "/skills",
+        "/portfolio",
+        "/availability",
+        "/admin",
+        "/dashboard"
+      ],
+      "styles": [
+        "/static/css/dashboard.css",
+        "/static/css/dark-mode.css",
+        "/static/css/ui-polish.css",
+        "/static/redesign/tokens.css",
+        "/static/css/workspace.css",
+        "/static/css/practice.css",
+        "/static/css/experience.css",
+        "/static/css/learning-pages.css"
+      ],
+      "scripts": [
+        "/static/js/session.js",
+        "/static/js/mobile-nav.js",
+        "/static/js/practice-room.js",
+        "/static/js/experience.js",
+        "/static/js/learning-pages.js"
+      ],
+      "forms": 2,
+      "dialogs": [],
+      "controls": 32,
       "inline_styles": 0
     },
     "templates/projects.html": {
