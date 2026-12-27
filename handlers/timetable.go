@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"log"
 	"net/http"
+	"strconv"
     "time"
     "strings"
 
@@ -77,16 +78,9 @@ func AddTimeBlock(c *gin.Context) {
 		return
 	}
 
-	// Do NOT use the ID from frontend - let database generate it
-	var id int64
-	err := db.QueryRow(`
-        INSERT INTO timetable (user_id, day_of_week, start_time, end_time, activity, goal)
-        VALUES ($1, $2, $3, $4, $5, $6)
-        RETURNING id
-    `, userID, input.DayOfWeek, input.StartTime, input.EndTime, input.Activity, input.Goal).Scan(&id)
-
+	id, err := createTimeBlock(c.Request.Context(), db, userID, input)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to add: " + err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to add time block"})
 		return
 	}
 
@@ -95,28 +89,44 @@ func AddTimeBlock(c *gin.Context) {
 
 func DeleteTimeBlock(c *gin.Context) {
 	userID := c.GetInt64("user_id")
-	blockID := c.Param("id")
-	db := c.MustGet("db").(*sql.DB)
-
-    tx,err:=db.BeginTx(c.Request.Context(),nil)
-    if err!=nil {c.JSON(503,gin.H{"error":"Deletion is unavailable. Please try again."});return}
-    defer tx.Rollback()
-    if _,err=tx.ExecContext(c.Request.Context(),"LOCK TABLE activity_logs IN SHARE ROW EXCLUSIVE MODE");err!=nil || !reflectionRetentionReady(c.Request.Context(),tx) {
-        c.JSON(503,gin.H{"error":"Reflection retention could not be verified. Your block is unchanged."});return
-    }
-    result, err := tx.ExecContext(c.Request.Context(),"DELETE FROM timetable WHERE id = $1 AND user_id = $2", blockID, userID)
+	blockID, err := strconv.ParseInt(c.Param("id"), 10, 32)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
-
-	rows, _ := result.RowsAffected()
-	if rows == 0 {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Time block not found"})
 		return
 	}
+	db := c.MustGet("db").(*sql.DB)
 
-    if err=tx.Commit();err!=nil {c.JSON(500,gin.H{"error":"Could not confirm deletion"});return}
+	ctx := c.Request.Context()
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Deletion is unavailable. Please try again."})
+		return
+	}
+	defer tx.Rollback()
+	if _, err = tx.ExecContext(ctx, "LOCK TABLE activity_logs IN SHARE ROW EXCLUSIVE MODE"); err != nil || !reflectionRetentionReady(ctx, tx) {
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Reflection retention could not be verified. Your block is unchanged."})
+		return
+	}
+	at, err := lockTimetableRule(ctx, tx, userID, blockID)
+	if err == sql.ErrNoRows {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Time block not found"})
+		return
+	}
+	if err == nil {
+		// Capture the actual deleted row, including nullable legacy fields.
+		err = tx.QueryRowContext(ctx, `
+			WITH removed AS (
+				DELETE FROM timetable WHERE id=$2 AND user_id=$1 RETURNING *
+			)
+			INSERT INTO timetable_versions (user_id, rule_id, kind, effective_from,
+				day_of_week, start_time, end_time, activity, goal)
+			SELECT user_id, id, 'deleted', $3, day_of_week, start_time, end_time, activity, goal
+			FROM removed RETURNING rule_id`, userID, blockID, at).Scan(&blockID)
+	}
+	if err != nil || tx.Commit() != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not confirm deletion"})
+		return
+	}
 	c.JSON(http.StatusOK, gin.H{"message": "Deleted"})
 }
 
