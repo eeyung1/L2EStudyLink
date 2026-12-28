@@ -4,6 +4,7 @@ import (
     "database/sql"
     "log"
     "os"
+    "slices"
 
     "github.com/gin-gonic/gin"
     "github.com/joho/godotenv"
@@ -41,13 +42,13 @@ func main() {
 
 // The server and authorization tests use the same complete route registration.
 func newRouter(database *sql.DB) *gin.Engine {
-    // Suppress export query strings even for rejected requests.
-    const exportPath = "/api/v1/reflections/export"
+    // Apply both privacy protections before authentication can reject a request.
+    privatePaths := []string{"/api/v1/login", "/api/v1/reflections/binding", "/api/v1/reflections/export"}
     router := gin.New()
-    router.Use(gin.LoggerWithConfig(gin.LoggerConfig{SkipPaths: []string{exportPath}}), gin.Recovery())
+    router.Use(gin.LoggerWithConfig(gin.LoggerConfig{SkipPaths: privatePaths}), gin.Recovery())
 
     router.Use(func(c *gin.Context) {
-        if c.Request.URL.Path == exportPath {
+        if slices.Contains(privatePaths, c.Request.URL.Path) {
             c.Header("Cache-Control", "private, no-store")
         }
         c.Set("db", database)
@@ -207,6 +208,7 @@ func newRouter(database *sql.DB) *gin.Engine {
             protected.DELETE("/timetable/:id", handlers.DeleteTimeBlock)
             protected.POST("/reflections", handlers.RequireReflectionAccount, handlers.AddReflection)
             protected.GET("/reflections", handlers.RequireReflectionAccount, handlers.GetReflections)
+            protected.GET("/reflections/binding", handlers.RequireBindingRequest, handlers.RequireReflectionAccount, handlers.GetReflectionBinding)
             protected.GET("/reflections/export", handlers.RequireReflectionWeek, handlers.RequireReflectionAccount, handlers.GetWeeklyReflectionExport)
             protected.GET("/collaboration/preferences", handlers.GetCollaborationPreference)
             protected.PUT("/collaboration/preferences", handlers.SetCollaborationPreference)
