@@ -1,0 +1,514 @@
+{
+  "valid": {
+    "week29": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        },
+        {
+          "log_id": "102",
+          "log_date": "2026-11-29",
+          "summary": "Painted the model.",
+          "challenges": "Uneven finish.",
+          "learnings": "Mix first.",
+          "source_completed": false,
+          "captured_activity": "Painting",
+          "timetable_id": "18"
+        },
+        {
+          "log_id": "103",
+          "log_date": "2026-12-05",
+          "summary": "Added windows.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": "Detail work",
+          "timetable_id": null
+        }
+      ]
+    },
+    "replay": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        },
+        {
+          "log_id": "102",
+          "log_date": "2026-11-29",
+          "summary": "Painted the model.",
+          "challenges": "Uneven finish.",
+          "learnings": "Mix first.",
+          "source_completed": false,
+          "captured_activity": "Painting",
+          "timetable_id": "18"
+        },
+        {
+          "log_id": "103",
+          "log_date": "2026-12-05",
+          "summary": "Added windows.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": "Detail work",
+          "timetable_id": null
+        }
+      ]
+    },
+    "correction": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        },
+        {
+          "log_id": "102",
+          "log_date": "2026-11-29",
+          "summary": "Painted the model.",
+          "challenges": "Uneven finish.",
+          "learnings": "Stir gently.",
+          "source_completed": false,
+          "captured_activity": "Painting",
+          "timetable_id": "18"
+        },
+        {
+          "log_id": "103",
+          "log_date": "2026-12-05",
+          "summary": "Added windows.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": "Detail work",
+          "timetable_id": null
+        }
+      ]
+    },
+    "detached": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": null
+        },
+        {
+          "log_id": "102",
+          "log_date": "2026-11-29",
+          "summary": "Painted the model.",
+          "challenges": "Uneven finish.",
+          "learnings": "Mix first.",
+          "source_completed": false,
+          "captured_activity": "Painting",
+          "timetable_id": "18"
+        },
+        {
+          "log_id": "103",
+          "log_date": "2026-12-05",
+          "summary": "Added windows.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": "Detail work",
+          "timetable_id": null
+        }
+      ]
+    },
+    "unknown_flag": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": null,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "other_account": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-b",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Sanded a wheel.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": null
+        }
+      ]
+    },
+    "empty": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": []
+    }
+  },
+  "invalid": {
+    "legacy": [
+      {
+        "log_id": "101",
+        "log_date": "2026-11-29",
+        "summary": "Built a model.",
+        "challenges": "",
+        "learnings": "",
+        "source_completed": true,
+        "captured_activity": null,
+        "timetable_id": "17"
+      },
+      {
+        "log_id": "103",
+        "log_date": "2026-12-06",
+        "summary": "Added windows.",
+        "challenges": "",
+        "learnings": "",
+        "source_completed": true,
+        "captured_activity": "Detail work",
+        "timetable_id": null
+      }
+    ],
+    "wrong_week": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-12-06",
+      "end_exclusive": "2026-12-13",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": []
+    },
+    "partial": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "partial",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "before_start": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-28",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "adjacent_sunday": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-12-06",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "malformed": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-31",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "timestamp": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29T00:00:00Z",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "duplicate": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        },
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "conflict": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        },
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "Missing parts.",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "unsorted": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "102",
+          "log_date": "2026-11-29",
+          "summary": "Painted the model.",
+          "challenges": "Uneven finish.",
+          "learnings": "Mix first.",
+          "source_completed": false,
+          "captured_activity": "Painting",
+          "timetable_id": "18"
+        },
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17"
+        }
+      ]
+    },
+    "template": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17",
+          "start_time": "09:00"
+        }
+      ]
+    },
+    "media": {
+      "version": "l2e.reflections.v1",
+      "account": "fiction-a",
+      "source": "l2e",
+      "timezone": "Africa/Lagos",
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-06",
+      "reflection_coverage": "complete",
+      "plan_coverage": "unknown",
+      "reflections": [
+        {
+          "log_id": "101",
+          "log_date": "2026-11-29",
+          "summary": "Built a model.",
+          "challenges": "",
+          "learnings": "",
+          "source_completed": true,
+          "captured_activity": null,
+          "timetable_id": "17",
+          "audio_url": null
+        }
+      ]
+    }
+  }
+}
